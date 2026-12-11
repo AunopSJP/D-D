@@ -1,0 +1,56 @@
+﻿// generated from the original sheet
+export const CONDS = [
+ [
+  "incap",
+  "Incapacitated"
+ ],
+ [
+  "stun",
+  "Stunned"
+ ],
+ [
+  "para",
+  "Paralyzed"
+ ],
+ [
+  "petr",
+  "Petrified"
+ ],
+ [
+  "sil",
+  "Silenced"
+ ],
+ [
+  "pron",
+  "Prone"
+ ],
+ [
+  "rest",
+  "Restrained"
+ ],
+ [
+  "grap",
+  "Grappled"
+ ],
+ [
+  "pois",
+  "Poisoned"
+ ],
+ [
+  "fear",
+  "Frightened"
+ ],
+ [
+  "blind",
+  "Blinded"
+ ],
+ [
+  "deaf",
+  "Deafened"
+ ],
+ [
+  "charm",
+  "Charmed"
+ ]
+] as any;
+
