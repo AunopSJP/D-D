@@ -1,0 +1,243 @@
+<!-- COOL PACK v1 (injected by build_cool.py) -->
+<style id="cool-css">
+  body.parch {
+    color-scheme: light;
+    --bg: #efe5cb; --bg-rgb: 239, 229, 203;
+    --card: #fbf5e4; --card-rgb: 251, 245, 228;
+    --panel: #f2e8cf; --well: #fffaf0;
+    --bd: #d6c497; --bd-rgb: 214, 196, 151; --bd2: #bfa874;
+    --hi: #2b1d0e; --tx: #3b2a17; --tx2: #4e3a22; --mut: #7a6440; --mut2: #937c52;
+    --em: #2f6e3e; --em-rgb: 47, 110, 62; --em-tx: #2f5d3a; --em2: #3f7d4c;
+    --amb: #a8741c; --amb-rgb: 168, 116, 28; --amb-tx: #8a5c10; --ink: #fffaf0;
+    --sky: #2f6f93; --sky-rgb: 47, 111, 147; --sky-tx: #275f7e;
+    --red: #b2452c; --red-rgb: 178, 69, 44; --red-tx: #9c3a24;
+    --org: #b8621c; --org-rgb: 184, 98, 28; --org-tx: #9a5215;
+    --pur: #6c4f9e; --pur-rgb: 108, 79, 158;
+  }
+  body.lowhp .bar i {
+    background: var(--red);
+  }
+  @media (max-width: 520px) {
+    #fab {
+      right: 8px;
+      bottom: 12px;
+      width: 52px;
+      height: 52px;
+    }
+  }
+  @media print {
+    header .row,
+    nav {
+      display: none !important;
+    }
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .tab {
+      display: block !important;
+    }
+    .card {
+      break-inside: avoid;
+      box-shadow: none !important;
+      background: #fff !important;
+      color: #000 !important;
+    }
+  }
+</style>
+<script>
+  (() => {
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      LS = "arnold-cool-v1";
+    const pref = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(LS)) || {};
+      } catch {
+        return {};
+      }
+    })();
+    const sp = () => {
+      try {
+        localStorage.setItem(LS, JSON.stringify(pref));
+      } catch {}
+    };
+    /* theme */
+    const applyTheme = () => {
+      document.body.classList.toggle("parch", !!pref.parch);
+      $("cbTheme").textContent = pref.parch ? "ธีม: กระดาษ" : "ธีม: ค่ำคืน";
+    };
+    applyTheme();
+    const toggleTheme = () => {
+      pref.parch = !pref.parch;
+      sp();
+      applyTheme();
+    };
+    /* sound */
+    let ac;
+    const beep = (f, d = 0.12, t = "sine", v = 0.05, when = 0) => {
+      if (pref.mute) return;
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(),
+          g = ac.createGain();
+        o.type = t;
+        o.frequency.value = f;
+        const s = ac.currentTime + when;
+        g.gain.setValueAtTime(v, s);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + d);
+        o.connect(g).connect(ac.destination);
+        o.start(s);
+        o.stop(s + d);
+      } catch {}
+    };
+    const sfx = {
+      crit: () =>
+        [523, 659, 784, 1046].forEach((f, i) =>
+          beep(f, 0.2, "triangle", 0.06, i * 0.08),
+        ),
+      fail: () =>
+        [220, 175, 131].forEach((f, i) =>
+          beep(f, 0.25, "sawtooth", 0.04, i * 0.12),
+        ),
+      roll: () => beep(300 + Math.random() * 300, 0.05, "square", 0.02),
+      rattle: () => {
+        for (let i = 0; i < 7; i++)
+          beep(180 + Math.random() * 260, 0.03, "square", 0.018, i * 0.09 + Math.random() * 0.04);
+      },
+      clack: () => beep(140, 0.06, "triangle", 0.05),
+      boof: () => {
+        beep(190, 0.09, "triangle", 0.07);
+        beep(150, 0.12, "triangle", 0.06, 0.11);
+      },
+    };
+    const syncSnd = () =>
+      ($("cbSnd").textContent = pref.mute ? "เสียง: ปิด" : "เสียง: เปิด");
+    syncSnd();
+    const toggleSnd = () => {
+      pref.mute = !pref.mute;
+      sp();
+      syncSnd();
+      if (!pref.mute) beep(660);
+    };
+    /* react to rolls */
+    const rr = $("rr");
+    let last = "";
+    if (rr)
+      new MutationObserver(() => {
+        const k = rr.className;
+        if (k === last) return;
+        last = k;
+        if (/rolling/.test(k)) sfx.rattle();
+        else if (/crit/.test(k)) sfx.crit();
+        else if (/fail/.test(k)) sfx.fail();
+        else if (/\bon\b/.test(k)) sfx.clack();
+      }).observe(rr, { attributes: true, attributeFilter: ["class"] });
+    /* lute pluck (Karplus-Strong string, made in the browser, no files) */
+    const strings = {};
+    const pluck = (f, when = 0, v = 0.16) => {
+      if (pref.mute) return;
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        const sr = ac.sampleRate,
+          key = Math.round(f);
+        let buf = strings[key];
+        if (!buf) {
+          const len = Math.floor(sr * 1.6),
+            N = Math.max(2, Math.round(sr / f));
+          buf = ac.createBuffer(1, len, sr);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < N; i++) d[i] = Math.random() * 2 - 1;
+          for (let i = N; i < len; i++) d[i] = 0.497 * (d[i - N] + d[i - N + 1 < i ? i - N + 1 : i - N]);
+          strings[key] = buf;
+        }
+        const src = ac.createBufferSource(),
+          g = ac.createGain(),
+          lp = ac.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 2600;
+        src.buffer = buf;
+        g.gain.value = v;
+        src.connect(lp).connect(g).connect(ac.destination);
+        src.start(ac.currentTime + when);
+      } catch {}
+    };
+    sfx.pluck = pluck;
+    sfx.strum = (fs, gap = 0.05) => fs.forEach((f, i) => pluck(f, i * gap, 0.12));
+    addEventListener("arnold:fx", (e) => {
+      const t = e.detail;
+      if (t === "cast") sfx.strum([294, 370, 440]);
+      else if (t === "bi") sfx.strum([392, 494, 587, 784], 0.06);
+      else if (t === "cut") (pluck(220), pluck(208, 0.12));
+      else if (t === "lvup") sfx.strum([262, 330, 392, 523, 659, 784], 0.08);
+      else if (t === "longrest") sfx.strum([196, 247, 294, 392], 0.22);
+    });
+    window.arnoldSfx = sfx;
+    /* Pote answers a pat */
+    document.addEventListener("click", (e) => {
+      const p = e.target.closest("#petPortrait");
+      if (!p) return;
+      sfx.boof();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      p.classList.remove("fx-wag");
+      void p.offsetWidth;
+      p.classList.add("fx-wag");
+    });
+    /* low HP: bar turns red */
+    const hb = $("hpBar");
+    if (hb)
+      new MutationObserver(() => {
+        const w = parseFloat(hb.style.width);
+        document.body.classList.toggle("lowhp", w > 0 && w <= 25);
+      }).observe(hb, { attributes: true, attributeFilter: ["style"] });
+    $("cbTheme").onclick = toggleTheme;
+    $("cbSnd").onclick = toggleSnd;
+    /* tab keys */
+    const tabs = [...document.querySelectorAll(".tabbtn")];
+    const typing = (e) =>
+      /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || "");
+    const locked = () => document.body.classList.contains("locked");
+    addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || locked()) return;
+      if (e.key === "Escape") {
+        document
+          .querySelectorAll(".ov.on")
+          .forEach((o) => o.classList.remove("on"));
+        hideRes();
+        return;
+      }
+      if (typing(e)) return;
+      const k = e.key.toLowerCase();
+      if (k >= "1" && k <= "9" && tabs[k - 1]) tabs[k - 1].click();
+      else if (k === "d") {
+        e.preventDefault();
+        $("fab").click();
+      } else if (k === "t") toggleTheme();
+      else if (k === "m") toggleSnd();
+    });
+    /* swipe between tabs */
+    let sx = null;
+    addEventListener(
+      "touchstart",
+      (e) => {
+        sx = e.touches[0].clientX;
+      },
+      { passive: true },
+    );
+    addEventListener(
+      "touchend",
+      (e) => {
+        if (sx == null || typing(e) || locked()) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        sx = null;
+        if (Math.abs(dx) < 90) return;
+        if (e.target.closest && e.target.closest("#rr,.ov,.pn,table,textarea"))
+          return;
+        const i = tabs.findIndex((t) => t.classList.contains("on")),
+          n = i + (dx < 0 ? 1 : -1);
+        if (tabs[n]) tabs[n].click();
+      },
+      { passive: true },
+    );
+  })();
+</script>

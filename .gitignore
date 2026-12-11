@@ -1,0 +1,42 @@
+# --- Dependencies ---
+node_modules/
+.pnpm-store/
+
+# --- Build output ---
+dist/
+build/
+out/
+out-tsc/
+coverage/
+*.tsbuildinfo
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# --- Logs / temp / cache ---
+*.log
+tmp/
+temp/
+.cache/
+.angular/
+.sass-cache/
+
+# --- Env / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Editors / OS ---
+.DS_Store
+Thumbs.db
+.idea/
+.history/
+*.launch
+
+# --- Local-only scratch ---
+FIRST-CODE.txt
+_old/

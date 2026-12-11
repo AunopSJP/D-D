@@ -1,0 +1,8 @@
+{
+  // The sheet is one 1.6 MB file patched by string-matching build scripts
+  // (build_cool.py, embed_images.py). Reformatting it on save breaks them.
+  "[html]": {
+    "editor.formatOnSave": false
+  },
+  "prettier.ignorePath": ".prettierignore"
+}

@@ -1,0 +1,5 @@
+# Big single-file builds. Reformatting them breaks the string-matching build
+# scripts (build_cool.py, embed_images.py) and turns every diff into noise.
+Arnold_Schnerr_Sheet.html
+_old/
+*.pdf
