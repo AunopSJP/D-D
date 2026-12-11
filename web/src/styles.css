@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Fonts: Sarabun (font-sans) + JetBrains Mono (font-mono) */
+@font-face { font-family: 'Sarabun'; font-weight: 300; font-display: swap; src: url(/fonts/Sarabun-300-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Sarabun'; font-weight: 400; font-display: swap; src: url(/fonts/Sarabun-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Sarabun'; font-weight: 500; font-display: swap; src: url(/fonts/Sarabun-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Sarabun'; font-weight: 600; font-display: swap; src: url(/fonts/Sarabun-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Sarabun'; font-weight: 700; font-display: swap; src: url(/fonts/Sarabun-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Sarabun'; font-weight: 800; font-display: swap; src: url(/fonts/Sarabun-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Sarabun'; font-weight: 300; font-display: swap; src: url(/fonts/Sarabun-300-thai.woff2) format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Sarabun'; font-weight: 400; font-display: swap; src: url(/fonts/Sarabun-400-thai.woff2) format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Sarabun'; font-weight: 500; font-display: swap; src: url(/fonts/Sarabun-500-thai.woff2) format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Sarabun'; font-weight: 600; font-display: swap; src: url(/fonts/Sarabun-600-thai.woff2) format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Sarabun'; font-weight: 700; font-display: swap; src: url(/fonts/Sarabun-700-thai.woff2) format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Sarabun'; font-weight: 800; font-display: swap; src: url(/fonts/Sarabun-800-thai.woff2) format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url(/fonts/JetBrainsMono-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-display: swap; src: url(/fonts/JetBrainsMono-700-latin.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 800; font-display: swap; src: url(/fonts/JetBrainsMono-800-latin.woff2) format('woff2'); }
+
+@theme {
+  --font-sans: 'Sarabun', 'Leelawadee UI', Tahoma, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+}
+
+/* Dark "Tavern" theme (default) */
+@plugin "daisyui/theme" {
+  name: "tavern";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: oklch(21% 0.03 255);
+  --color-base-200: oklch(17% 0.03 255);
+  --color-base-300: oklch(13% 0.03 255);
+  --color-base-content: oklch(92% 0.015 255);
+  --color-primary: oklch(78% 0.17 160);
+  --color-primary-content: oklch(18% 0.04 160);
+  --color-secondary: oklch(82% 0.15 85);
+  --color-secondary-content: oklch(22% 0.05 85);
+  --color-accent: oklch(78% 0.12 230);
+  --color-accent-content: oklch(20% 0.04 230);
+  --color-neutral: oklch(27% 0.03 255);
+  --color-neutral-content: oklch(92% 0.015 255);
+  --color-info: oklch(78% 0.12 230);
+  --color-success: oklch(78% 0.17 160);
+  --color-warning: oklch(82% 0.15 85);
+  --color-error: oklch(70% 0.19 25);
+  --radius-box: 1rem;
+  --radius-field: 0.75rem;
+  --radius-selector: 9999px;
+}
+
+/* Light "Parchment" theme */
+@plugin "daisyui/theme" {
+  name: "parchment";
+  color-scheme: light;
+  --color-base-100: oklch(96% 0.025 90);
+  --color-base-200: oklch(92% 0.04 88);
+  --color-base-300: oklch(86% 0.06 85);
+  --color-base-content: oklch(30% 0.05 60);
+  --color-primary: oklch(45% 0.1 150);
+  --color-primary-content: oklch(97% 0.02 90);
+  --color-secondary: oklch(68% 0.14 80);
+  --color-secondary-content: oklch(25% 0.05 70);
+  --color-accent: oklch(55% 0.1 230);
+  --color-accent-content: oklch(97% 0.02 90);
+  --color-neutral: oklch(40% 0.06 60);
+  --color-neutral-content: oklch(96% 0.025 90);
+  --color-info: oklch(55% 0.1 230);
+  --color-success: oklch(50% 0.12 150);
+  --color-warning: oklch(70% 0.15 75);
+  --color-error: oklch(55% 0.19 28);
+  --radius-box: 1rem;
+  --radius-field: 0.75rem;
+  --radius-selector: 9999px;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply font-sans bg-base-200 text-base-content antialiased; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 10% -10%, color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, color-mix(in oklab, var(--color-secondary) 12%, transparent), transparent 55%);
+}
+
+@keyframes pop { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.2) } 100% { transform: scale(1); opacity: 1 } }
+@keyframes shake { 20% { transform: translateX(-6px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
+@keyframes beat { 50% { opacity: .35 } }
+.anim-pop { animation: pop .45s ease-out both; }
+.anim-shake { animation: shake .45s; }
+.anim-beat { animation: beat 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
